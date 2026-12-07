@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Студия Март</title>
+<meta name="claude:search" content="Мобильный сайт салона красоты «Студия Март»: онлайн-запись по шагам (услуга, мастер, дата, время, контакты), галерея работ со свайпом, карточки мастеров, прайс и частые вопросы. Зелёная шапка с кнопками «Позвонить», WhatsApp и маршрут в 2ГИС. Похоже на виджет онлайн-записи в салон или барбершоп.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* Layout: одна мобильная колонка. Шапка салона с быстрыми контактами, под ней закреплённые вкладки «Запись · Работы · Мастера · Цены», ниже активный раздел */
+:root{
+  color-scheme:light;
+  --bg:#F3F6F4; --surface:#FFFFFF; --fg:#14211D; --muted:#5C6B66; --line:#DCE4E0;
+  --accent:#0F6B5C; --accent-fg:#FFFFFF; --accent-soft:#DDEFEA; --warn:#B3261E; --scrim:rgba(10,18,15,.72);
+  --hair-bg:#CFE5DD; --hair-ink:#0F6B5C;
+  --nails-bg:#EBD7E6; --nails-ink:#7A3E6C;
+  --brows-bg:#F1DEC4; --brows-ink:#8E5A1C;
+  --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Unbounded","Manrope",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1715; --surface:#17221F; --fg:#E8EFEC; --muted:#97A8A2; --line:#27352F;
+    --accent:#4FC3AA; --accent-fg:#06201A; --accent-soft:#1B3A33; --warn:#FF8A80; --scrim:rgba(0,0,0,.8);
+    --hair-bg:#1D3A33; --hair-ink:#7FDCC5; --nails-bg:#3A2536; --nails-ink:#E3A6D4; --brows-bg:#3B2E1B; --brows-ink:#E8B974; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1715; --surface:#17221F; --fg:#E8EFEC; --muted:#97A8A2; --line:#27352F;
+  --accent:#4FC3AA; --accent-fg:#06201A; --accent-soft:#1B3A33; --warn:#FF8A80; --scrim:rgba(0,0,0,.8);
+  --hair-bg:#1D3A33; --hair-ink:#7FDCC5; --nails-bg:#3A2536; --nails-ink:#E3A6D4; --brows-bg:#3B2E1B; --brows-ink:#E8B974; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.cta{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:16px;text-align:center;text-decoration:none}
+.cta:hover{filter:brightness(1.06)}
+.ghost{display:block;width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-weight:600;text-align:center;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--accent);color:var(--accent-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:22px}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{flex:none;width:64px;height:64px;border-radius:50%;background:var(--accent-fg);color:var(--accent);display:grid;place-items:center}
+.logo svg{width:36px;height:36px}
+.brand h1{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.15;margin:0;text-wrap:balance}
+.brand p{margin:4px 0 0;opacity:.85;font-size:13px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent-fg) 40%,transparent)}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;text-decoration:none;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--accent-fg) 14%,transparent);min-height:44px}
+.quick a:hover{background:color-mix(in srgb,var(--accent-fg) 22%,transparent)}
+.quick svg{width:20px;height:20px}
+</style>
+<header class="hero" id="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 29V8l12 14L30 8v21"/></svg>
+      </div>
+      <div>
+        <h1>Студия Март</h1>
+        <p>Салон красоты · ул. Абая, 12</p>
+      </div>
+    </div>
+    <div class="facts"><span id="open-now">Ежедневно 10:00 – 20:00</span><span>Запись без звонка</span></div>
+    <div class="quick">
+      <a class="js-tel" href="tel:+77470437110"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a>
+      <a class="js-wa" href="https://wa.me/77470437110"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>WhatsApp</a>
+      <a class="js-map" href="https://2gis.kz/search/%D1%83%D0%BB.%20%D0%90%D0%B1%D0%B0%D1%8F%2C%2012"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Маршрут</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex}
+.tab{flex:1;min-width:0;padding:14px 0 12px;background:none;border:0;border-bottom:3px solid transparent;font-weight:700;font-size:14.5px;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+</style>
+<nav class="tabs" aria-label="Разделы">
+  <div class="wrap" role="tablist">
+    <button type="button" class="tab" role="tab" data-tab="booking" aria-selected="true">Запись</button>
+    <button type="button" class="tab" role="tab" data-tab="works" aria-selected="false">Работы</button>
+    <button type="button" class="tab" role="tab" data-tab="masters" aria-selected="false">Мастера</button>
+    <button type="button" class="tab" role="tab" data-tab="prices" aria-selected="false">Цены</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<style>
+#view-booking{padding-block:20px 48px;display:flex;flex-direction:column;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.step-h{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.step-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;display:grid;place-items:center}
+.step.done .step-n{background:var(--accent);color:var(--accent-fg)}
+.step-h h2{font-size:16px;margin:0;font-weight:700}
+.step-h .pick{margin-left:auto;font-size:13px;color:var(--muted);text-align:right;min-width:0}
+.steps{display:flex;flex-direction:column;gap:14px}
+.pref{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 14px;border-radius:10px;background:var(--accent-soft);font-size:13.5px}
+.pref span{flex:1;min-width:0}
+.pref button{flex:none;border:0;background:none;color:var(--accent);font-weight:700;font-size:13px;padding:6px 2px;min-height:36px}
+.cat{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.cat:first-of-type{margin-top:0}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;min-height:52px}
+.row:hover{border-color:var(--line)}
+.row[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:600}
+.row .t small{color:var(--muted);font-size:12.5px}
+.price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ava{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:58px;padding:8px 0 10px;text-align:center;background:var(--bg);border:1.5px solid transparent;border-radius:12px}
+.day .wd{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.day .dn{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.day .mo{display:block;font-size:11px;color:var(--muted);height:15px}
+.day[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.day[aria-pressed="true"] .wd,.day[aria-pressed="true"] .mo{color:inherit;opacity:.85}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.day:disabled .dn{text-decoration:line-through}
+.hint{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.part{font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 0 8px}
+.part:first-child{margin-top:0}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.time{padding:10px 0;min-height:44px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;background:var(--bg);border:1.5px solid transparent;border-radius:10px}
+.time:hover{border-color:var(--line)}
+.time[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.field{margin-bottom:14px}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:12px 14px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent)}
+.err{color:var(--warn);font-size:12.5px;margin:6px 0 0}
+.err:empty{display:none}
+.sum{font-size:13.5px;color:var(--muted);margin:0 0 14px;padding:12px 14px;background:var(--bg);border-radius:10px}
+.sum b{color:var(--fg)}
+.ok{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 18px;text-align:center}
+.ok .tick{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;margin:0 auto 14px}
+.ok h2{font-family:var(--font-display);font-size:19px;margin:0 0 6px}
+.ok dl{text-align:left;margin:20px 0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}
+.ok dt{color:var(--muted)}
+.ok dd{margin:0;font-weight:600;text-align:right;min-width:0}
+.ok .acts{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.ok .demo{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+</style>
+  <div id="view-booking">
+    <div class="steps" id="app">
+      <section class="step" id="s1"><div class="step-h"><span class="step-n">1</span><h2>Услуга</h2><span class="pick" id="p1"></span></div><div id="b1"></div></section>
+      <section class="step" id="s2" hidden><div class="step-h"><span class="step-n">2</span><h2>Мастер</h2><span class="pick" id="p2"></span></div><div id="b2" class="list"></div></section>
+      <section class="step" id="s3" hidden><div class="step-h"><span class="step-n">3</span><h2>Дата</h2><span class="pick" id="p3"></span></div><div id="b3"></div></section>
+      <section class="step" id="s4" hidden><div class="step-h"><span class="step-n">4</span><h2>Время</h2><span class="pick" id="p4"></span></div><div id="b4"></div></section>
+      <section class="step" id="s5" hidden>
+        <div class="step-h"><span class="step-n">5</span><h2>Ваши данные</h2></div>
+        <p class="sum" id="sum"></p>
+        <form id="form" novalidate>
+          <div class="field"><label for="name">Имя</label><input id="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"><p class="err" id="e-name"></p></div>
+          <div class="field"><label for="phone">Телефон</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 7__ ___ __ __"><p class="err" id="e-phone"></p></div>
+          <button class="cta" type="submit">Записаться</button>
+        </form>
+      </section>
+    </div>
+    <div id="done" hidden></div>
+    <p class="foot">Демо-версия. Услуги, цены и расписание пока примерные.</p>
+  </div>
+
+<style>
+#view-works,#view-masters,#view-prices{padding-block:20px 110px}
+.lead{margin:0 0 14px;color:var(--muted);font-size:14px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 16px;min-height:40px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.grid{columns:2;column-gap:10px}
+.tile{display:block;position:relative;width:100%;margin:0 0 10px;padding:0;border:0;border-radius:14px;overflow:hidden;break-inside:avoid;text-align:left;background:var(--tile-bg);color:var(--tile-ink)}
+.tile .ico{position:absolute;inset:0;display:grid;place-items:center}
+.tile .ico svg{width:34%;height:auto;opacity:.55}
+.tile .capt{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;font-size:12.5px;font-weight:700;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(8,16,13,.68))}
+.tile:hover{filter:brightness(1.04)}
+.hair{--tile-bg:var(--hair-bg);--tile-ink:var(--hair-ink)}
+.nails{--tile-bg:var(--nails-bg);--tile-ink:var(--nails-ink)}
+.brows{--tile-bg:var(--brows-bg);--tile-ink:var(--brows-ink)}
+</style>
+  <div id="view-works" hidden>
+    <p class="lead">Выберите направление и нажмите на работу, чтобы посмотреть её крупнее и записаться к этому мастеру. Листайте свайпом.</p>
+    <div class="filters" id="filters" role="group" aria-label="Направление"></div>
+    <div class="grid" id="grid"></div>
+    <p class="foot">Демо-версия. Вместо настоящих фото показаны макеты.</p>
+  </div>
+
+<style>
+.mlist{display:flex;flex-direction:column;gap:14px}
+.mc-top{display:flex;gap:14px;align-items:center}
+.mc-top .ava{width:56px;height:56px;font-size:20px}
+.mc-top h2{font-size:17px;margin:0}
+.mc-top p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.mc-svc{list-style:none;margin:14px 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.mc-svc li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mc-svc li:last-child{border-bottom:0}
+.mc-meta{font-size:13px;color:var(--muted);margin:0 0 14px}
+.mc-acts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.mc-acts .cta,.mc-acts .ghost{padding:12px 8px;font-size:14.5px}
+.sec-h{font-family:var(--font-display);font-size:17px;font-weight:600;margin:28px 0 12px}
+.rv{display:flex;flex-direction:column;gap:10px}
+.rv-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.rv-item header{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.rv-item header b{color:var(--fg)}
+.rv-item p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.stars{color:#E0A100;letter-spacing:1px;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:22px 16px;border:1.5px dashed var(--line);border-radius:12px}
+.rate{display:flex;gap:4px}
+.rate button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;line-height:1;color:var(--muted)}
+.rate button[aria-pressed="true"]{color:#E0A100;border-color:#E0A100}
+</style>
+  <div id="view-masters" hidden>
+    <p class="lead">Наши мастера и их услуги. Нажмите «Записаться», и мы сразу покажем только услуги этого мастера.</p>
+    <div class="mlist" id="mlist"></div>
+
+    <h2 class="sec-h">Отзывы</h2>
+    <div class="rv" id="rv"></div>
+    <button type="button" class="ghost" id="rv-open" style="margin-top:12px">Оставить отзыв</button>
+    <form class="card" id="rv-form" novalidate hidden style="margin-top:12px">
+      <div class="field"><label for="rv-name">Имя</label><input id="rv-name" type="text" autocomplete="given-name"><p class="err" id="rv-e1"></p></div>
+      <div class="field"><label for="rv-master">Мастер</label><select id="rv-master"></select></div>
+      <div class="field"><label id="rv-rate-l">Оценка</label><div class="rate" id="rv-rate" role="group" aria-labelledby="rv-rate-l"></div></div>
+      <div class="field"><label for="rv-text">Отзыв</label><textarea id="rv-text" placeholder="Что понравилось, что можно улучшить"></textarea><p class="err" id="rv-e2"></p></div>
+      <button type="submit" class="cta">Отправить</button>
+    </form>
+    <p class="foot">Мы публикуем только настоящие отзывы клиентов. В демо-версии ваш отзыв никуда не отправляется и виден только вам на этом устройстве.</p>
+  </div>
+
+<style>
+.plist{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px}
+.prow:hover{border-color:var(--accent)}
+.prow .t{flex:1;min-width:0}
+.prow .t b{display:block;font-weight:600}
+.prow .t small{color:var(--muted);font-size:12.5px}
+.prow .go{color:var(--accent);font-weight:700;font-size:18px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.faq summary{cursor:pointer;padding:14px 40px 14px 14px;font-weight:600;list-style:none;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:12px;font-size:20px;color:var(--accent);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 14px 14px;color:var(--muted);font-size:14px}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0 0 16px;font-size:14px}
+.contact dt{color:var(--muted)}
+.contact dd{margin:0;font-weight:600;text-align:right}
+.contact .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.contact .acts .cta,.contact .acts .ghost{padding:12px 8px;font-size:14.5px}
+.copied{font-size:12.5px;color:var(--accent);text-align:center;margin:8px 0 0;min-height:18px}
+</style>
+  <div id="view-prices" hidden>
+    <p class="lead">Полный прайс. Нажмите на услугу, чтобы сразу перейти к выбору мастера и времени.</p>
+    <div id="plist"></div>
+
+    <h2 class="sec-h">Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Как перенести или отменить запись?</summary><p>Напишите нам в WhatsApp или позвоните хотя бы за 3 часа до визита. Перенос и отмена бесплатные.</p></details>
+      <details><summary>Можно прийти без записи?</summary><p>Да, если у мастера есть свободное окно. Чтобы не ждать, лучше записаться онлайн: свободное время видно в разделе «Запись».</p></details>
+      <details><summary>Как можно оплатить?</summary><p>Наличными, картой или переводом Kaspi на месте после процедуры. Предоплата не нужна.</p></details>
+      <details><summary>Что если я опаздываю?</summary><p>Предупредите нас. При опоздании больше чем на 15 минут процедуру, возможно, придётся сократить или перенести, чтобы не задерживать следующего клиента.</p></details>
+      <details><summary>Есть ли парковка?</summary><p>Да, у входа есть бесплатная парковка на несколько машин.</p></details>
+    </div>
+    <p class="foot" style="margin-top:4px">Ответы — образец. Уточните их под правила вашего салона.</p>
+
+    <h2 class="sec-h">Контакты</h2>
+    <div class="card contact">
+      <dl>
+        <dt>Адрес</dt><dd>ул. Абая, 12</dd>
+        <dt>Часы</dt><dd>ежедневно 10:00 – 20:00</dd>
+        <dt>Телефон</dt><dd><a class="js-tel" href="tel:+77470437110">+7 747 043 71 10</a></dd>
+        <dt>WhatsApp</dt><dd><a class="js-wa" href="https://wa.me/77470437110">+7 747 043 71 10</a></dd>
+      </dl>
+      <div class="acts">
+        <a class="cta js-map" href="https://2gis.kz/search/%D1%83%D0%BB.%20%D0%90%D0%B1%D0%B0%D1%8F%2C%2012">Открыть в 2ГИС</a>
+        <button type="button" class="ghost" id="copy-addr">Скопировать адрес</button>
+      </div>
+      <p class="copied" id="copy-addr-msg" aria-live="polite"></p>
+    </div>
+    
+  </div>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 40%);z-index:5}
+.dock .cta{max-width:528px;margin:0 auto}
+.lb{position:fixed;inset:0;z-index:40;background:var(--scrim);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.panel{width:100%;max-width:440px;max-height:100%;overflow-y:auto;background:var(--surface);border-radius:16px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar .count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.sq{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:18px;line-height:1}
+.big{position:relative;border-radius:12px;overflow:hidden;background:var(--tile-bg);color:var(--tile-ink);width:100%;max-height:46vh;aspect-ratio:4/5;display:grid;place-items:center;margin:0 auto;touch-action:pan-y}
+.big svg{width:30%;height:auto;opacity:.55}
+.big .tag{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--muted)}
+.big.slide-l{animation:sl .2s ease-out}.big.slide-r{animation:sr .2s ease-out}
+@keyframes sl{from{transform:translateX(24px);opacity:.4}}@keyframes sr{from{transform:translateX(-24px);opacity:.4}}
+.info h2{font-size:17px;margin:0 0 2px}
+.info p{margin:0;color:var(--muted);font-size:13.5px}
+.nav{display:flex;gap:8px}
+.nav button{flex:1;padding:11px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.step{transition:border-color .15s}.row,.day,.time,.tile,.chip,.tab,.prow{transition:background .12s,border-color .12s,color .12s,filter .12s}}
+</style>
+<div class="dock" id="dock" hidden><button type="button" class="cta" id="dock-book">Записаться онлайн</button></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр работы" hidden>
+  <div class="panel">
+    <div class="bar"><span class="count" id="lb-count"></span><button type="button" class="sq" id="lb-close" aria-label="Закрыть">✕</button></div>
+    <div class="big" id="lb-big"></div>
+    <div class="info"><h2 id="lb-title"></h2><p id="lb-meta"></p></div>
+    <button type="button" class="cta" id="lb-book">Записаться на эту услугу</button>
+    <div class="nav"><button type="button" id="lb-prev">← Назад</button><button type="button" id="lb-next">Дальше →</button></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- Общие данные: меняйте здесь ---------- */
+const SALON={name:'Студия Март',addr:'ул. Абая, 12',phone:'+7 747 043 71 10',wa:'77470437110'};
+const SERVICES=[
+  {id:'cut-w',cat:'hair',name:'Женская стрижка',min:60,price:7000},
+  {id:'cut-m',cat:'hair',name:'Мужская стрижка',min:30,price:4500},
+  {id:'color',cat:'hair',name:'Окрашивание в один тон',min:120,price:16000},
+  {id:'mani',cat:'nails',name:'Маникюр с покрытием',min:90,price:8000},
+  {id:'pedi',cat:'nails',name:'Педикюр',min:90,price:9000},
+  {id:'brow',cat:'brows',name:'Коррекция и окрашивание бровей',min:30,price:4000},
+  {id:'lash',cat:'brows',name:'Наращивание ресниц',min:120,price:12000}
+];
+const CATS={hair:'Волосы',nails:'Ногти',brows:'Брови и ресницы'};
+const MASTERS=[
+  {id:'m1',name:'Айгерим',role:'Стилист',cats:['hair'],svc:['cut-w','color'],off:0,color:'#0F6B5C'},
+  {id:'m2',name:'Дана',role:'Мастер ногтевого сервиса',cats:['nails'],svc:['mani','pedi'],off:1,color:'#8A4F7D'},
+  {id:'m3',name:'Алия',role:'Бровист и лэш-мастер',cats:['brows'],svc:['brow','lash'],off:6,color:'#B0702B'},
+  {id:'m4',name:'Тимур',role:'Барбер-стилист',cats:['hair'],svc:['cut-m','cut-w'],off:2,color:'#2F5F9E'}
+];
+const WORKS=[
+  {t:'Каре с чёлкой',c:'hair',m:'Айгерим',sid:'cut-w',r:'4/5'},
+  {t:'Нюдовый маникюр',c:'nails',m:'Дана',sid:'mani',r:'1/1'},
+  {t:'Ламинирование бровей',c:'brows',m:'Алия',sid:'brow',r:'3/4'},
+  {t:'Тёплый блонд',c:'hair',m:'Айгерим',sid:'color',r:'1/1'},
+  {t:'Френч с градиентом',c:'nails',m:'Дана',sid:'mani',r:'4/5'},
+  {t:'Мужской фейд',c:'hair',m:'Тимур',sid:'cut-m',r:'3/4'},
+  {t:'Ресницы, эффект «лиса»',c:'brows',m:'Алия',sid:'lash',r:'1/1'},
+  {t:'Геометрия на коротких ногтях',c:'nails',m:'Дана',sid:'mani',r:'3/4'},
+  {t:'Классическая стрижка',c:'hair',m:'Тимур',sid:'cut-m',r:'4/5'},
+  {t:'Педикюр с покрытием',c:'nails',m:'Дана',sid:'pedi',r:'1/1'},
+  {t:'Естественный объём ресниц',c:'brows',m:'Алия',sid:'lash',r:'4/5'},
+  {t:'Боб с удлинением',c:'hair',m:'Айгерим',sid:'cut-w',r:'3/4'}
+];
+const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MON_SHORT=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+const WD_FULL=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const OPEN=600, CLOSE=1200, STEP=30, DAYS=31;
+
+const $=id=>document.getElementById(id);
+const money=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
+const dur=m=>{const h=Math.floor(m/60),r=m%60;return (h?h+' ч':'')+(h&&r?' ':'')+(r?r+' мин':'')};
+const iso=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svcById=id=>SERVICES.find(s=>s.id===id);
+const masterById=id=>MASTERS.find(m=>m.id===id);
+const masterByName=n=>MASTERS.find(m=>m.name===n);
+const avatar=m=>'<span class="ava" style="background:'+m.color+'" aria-hidden="true">'+m.name.charAt(0)+'</span>';
+const store={get(k,d){try{const v=localStorage.getItem('mart:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mart:'+k,JSON.stringify(v))}catch(e){}}};
+function hash(s){let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0)%100}
+async function copyText(text,msgEl){
+  try{await navigator.clipboard.writeText(text);msgEl.textContent='Скопировано'}
+  catch(e){msgEl.textContent='Не получилось скопировать: '+text}
+  setTimeout(()=>{msgEl.textContent=''},3000);
+}
+/* Контакты из одного места */
+document.querySelectorAll('.js-tel').forEach(a=>a.href='tel:+'+SALON.wa);
+document.querySelectorAll('.js-wa').forEach(a=>a.href='https://wa.me/'+SALON.wa);
+document.querySelectorAll('.js-map').forEach(a=>a.href='https://2gis.kz/search/'+encodeURIComponent(SALON.addr));
+/* «Сейчас открыто» в шапке */
+(function(){const n=new Date(),t=n.getHours()*60+n.getMinutes();
+  $('open-now').textContent=(t>=OPEN&&t<CLOSE)?'Открыто до '+hhmm(CLOSE):(t<OPEN?'Откроемся в '+hhmm(OPEN):'Сейчас закрыто · откроемся в '+hhmm(OPEN));})();
+
+/* ---------- Запись ---------- */
+const state={svc:null,master:null,date:null,time:null,pref:null};
+const today=new Date(); today.setHours(0,0,0,0);
+const canDo=(m,s)=>m.svc.indexOf(s.id)>-1;
+const eligible=()=>MASTERS.filter(m=>canDo(m,state.svc));
+
+function masterSlots(m,d){
+  if(m.off===d.getDay())return [];
+  const out=[], now=new Date(), nowMin=now.getHours()*60+now.getMinutes()+30, isToday=iso(d)===iso(today);
+  for(let t=OPEN;t+state.svc.min<=CLOSE;t+=STEP){
+    if(isToday&&t<nowMin)continue;
+    let busy=false;
+    for(let k=0;k<state.svc.min;k+=STEP){if(hash(m.id+iso(d)+(t+k))<34){busy=true;break}}
+    if(!busy)out.push(t);
+  }
+  return out;
+}
+function slots(d){
+  const ms=state.master==='any'?eligible():[masterById(state.master)], set={};
+  ms.forEach(m=>masterSlots(m,d).forEach(t=>{set[t]=1}));
+  return Object.keys(set).map(Number).sort((a,b)=>a-b);
+}
+function setStep(n,done,pick){$('s'+n).classList.toggle('done',!!done);if($('p'+n))$('p'+n).textContent=pick||''}
+const show=(n,v)=>{$('s'+n).hidden=!v};
+const dateOf=i=>{const d=new Date(today);d.setDate(today.getDate()+i);return d};
+const dateLabel=d=>d.getDate()+' '+MONTHS[d.getMonth()]+', '+WD[d.getDay()];
+function goto(id){const el=$(id);if(el&&el.offsetParent!==null)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+function renderServices(){
+  const pm=state.pref&&masterById(state.pref);
+  let html=pm?'<div class="pref">'+avatar(pm)+'<span>Запись к мастеру <b>'+esc(pm.name)+'</b>. Выберите услугу.</span><button type="button" data-clearpref="1">Все услуги</button></div>':'';
+  Object.keys(CATS).forEach(c=>{
+    const items=SERVICES.filter(s=>s.cat===c&&(!pm||canDo(pm,s)));
+    if(!items.length)return;
+    html+='<p class="cat">'+CATS[c]+'</p><div class="list">'+items.map(s=>
+      '<button type="button" class="row" data-svc="'+s.id+'" aria-pressed="'+(!!state.svc&&state.svc.id===s.id)+'"><span class="t"><b>'+esc(s.name)+'</b><small>'+dur(s.min)+'</small></span><span class="price">'+money(s.price)+'</span></button>').join('')+'</div>';
+  });
+  $('b1').innerHTML=html;
+}
+function renderMasters(){
+  $('b2').innerHTML='<button type="button" class="row" data-master="any" aria-pressed="'+(state.master==='any')+'"><span class="ava" style="background:var(--muted)" aria-hidden="true">★</span><span class="t"><b>Любой свободный мастер</b><small>Больше вариантов времени</small></span></button>'
+    +eligible().map(m=>'<button type="button" class="row" data-master="'+m.id+'" aria-pressed="'+(state.master===m.id)+'">'+avatar(m)+'<span class="t"><b>'+esc(m.name)+'</b><small>'+esc(m.role)+' · выходной '+WD_FULL[m.off]+'</small></span></button>').join('');
+}
+function renderDays(){
+  let html='<div class="days">';
+  for(let i=0;i<DAYS;i++){
+    const d=dateOf(i), free=slots(d).length, showMo=(i===0||d.getDate()===1);
+    html+='<button type="button" class="day" data-date="'+i+'" '+(free?'':'disabled')+' aria-pressed="'+(state.date===i)+'" aria-label="'+d.getDate()+' '+MONTHS[d.getMonth()]+', '+WD_FULL[d.getDay()]+(free?'':', нет мест')+'"><span class="mo">'+(showMo?MON_SHORT[d.getMonth()]:'')+'</span><span class="dn">'+d.getDate()+'</span><span class="wd">'+WD[d.getDay()]+'</span></button>';
+  }
+  $('b3').innerHTML=html+'</div><p class="hint">Запись открыта на 30 дней вперёд. Зачёркнутые дни заняты или выходные.</p>';
+}
+function markDays(){document.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.date)===state.date)))}
+function renderTimes(){
+  const list=slots(dateOf(state.date));
+  const groups=[['Утро',t=>t<720],['День',t=>t>=720&&t<1020],['Вечер',t=>t>=1020]];
+  let html='';
+  groups.forEach(g=>{const items=list.filter(g[1]);if(!items.length)return;
+    html+='<p class="part">'+g[0]+'</p><div class="times">'+items.map(t=>'<button type="button" class="time" data-time="'+t+'" aria-pressed="'+(state.time===t)+'">'+hhmm(t)+'</button>').join('')+'</div>'});
+  $('b4').innerHTML=html||'<p class="hint">На этот день свободного времени нет.</p>';
+}
+function afterService(){
+  state.master=null;state.date=null;state.time=null;
+  renderServices();renderMasters();
+  setStep(1,true,state.svc.name);[2,3,4].forEach(n=>setStep(n,false,''));
+  show(2,true);show(3,false);show(4,false);show(5,false);
+  const pm=state.pref&&masterById(state.pref);
+  if(pm&&canDo(pm,state.svc)){state.master=pm.id;afterMaster();return}
+  goto('s2');
+}
+function afterMaster(){
+  state.date=null;state.time=null;
+  renderMasters();renderDays();
+  setStep(2,true,state.master==='any'?'Любой':masterById(state.master).name);setStep(3,false,'');setStep(4,false,'');
+  show(3,true);show(4,false);show(5,false);
+  goto('s3');
+}
+function afterDate(){
+  state.time=null;markDays();renderTimes();
+  setStep(3,true,dateLabel(dateOf(state.date)));setStep(4,false,'');
+  show(4,true);show(5,false);goto('s4');
+}
+function afterTime(){
+  renderTimes();setStep(4,true,hhmm(state.time));
+  const m=state.master==='any'?'любой свободный мастер':masterById(state.master).name;
+  $('sum').innerHTML='<b>'+esc(state.svc.name)+'</b><br>'+dateLabel(dateOf(state.date))+' в '+hhmm(state.time)+', '+esc(m)+'<br>'+money(state.svc.price)+', '+dur(state.svc.min);
+  const saved=store.get('me',null);
+  if(saved){if(!$('name').value)$('name').value=saved.name||'';if(!$('phone').value)$('phone').value=saved.phone||''}
+  show(5,true);goto('s5');
+}
+function resetAll(){
+  Object.assign(state,{svc:null,master:null,date:null,time:null,pref:null});
+  $('e-name').textContent='';$('e-phone').textContent='';
+  [2,3,4,5].forEach(n=>show(n,false));[1,2,3,4].forEach(n=>setStep(n,false,''));
+  renderServices();$('done').hidden=true;$('done').innerHTML='';$('app').hidden=false;
+}
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.clearpref){state.pref=null;renderServices()}
+  else if(b.dataset.svc){state.svc=svcById(b.dataset.svc);afterService()}
+  else if(b.dataset.master){state.master=b.dataset.master;afterMaster()}
+  else if(b.dataset.date!==undefined){state.date=Number(b.dataset.date);afterDate()}
+  else if(b.dataset.time){state.time=Number(b.dataset.time);afterTime()}
+});
+
+/* Маска телефона: +7 7XX XXX XX XX */
+function fmtPhone(v){
+  let d=v.replace(/\D/g,'');if(!d)return '';
+  if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);
+  const r=d.slice(1);let out='+7';
+  if(r.length)out+=' '+r.slice(0,3);if(r.length>3)out+=' '+r.slice(3,6);if(r.length>6)out+=' '+r.slice(6,8);if(r.length>8)out+=' '+r.slice(8,10);
+  return out;
+}
+$('phone').addEventListener('input',e=>{
+  const el=e.target;
+  if(e.inputType&&e.inputType.indexOf('delete')===0&&el.value.replace(/\D/g,'').length<=1){el.value='';return}
+  el.value=fmtPhone(el.value);
+});
+
+const pad=n=>String(n).padStart(2,'0');
+const gStamp=(d,min)=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(Math.floor(min/60))+pad(min%60)+'00';
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(), phone=$('phone').value, digits=phone.replace(/\D/g,'');
+  $('e-name').textContent=name?'':'Укажите имя.';
+  $('e-phone').textContent=digits.length===11?'':'Введите номер полностью: +7 и 10 цифр.';
+  if(!name||digits.length!==11)return;
+  store.set('me',{name,phone});
+  const d=dateOf(state.date);
+  const m=state.master==='any'?eligible().find(x=>masterSlots(x,d).indexOf(state.time)>-1):masterById(state.master);
+  const end=state.time+state.svc.min;
+  const when=d.getDate()+' '+MONTHS[d.getMonth()]+', '+WD_FULL[d.getDay()]+', '+hhmm(state.time)+'–'+hhmm(end);
+  const txt='Здравствуйте! Хочу записаться в '+SALON.name+': '+state.svc.name+', мастер '+m.name+', '+when+'. Имя: '+name+', тел. '+phone+'.';
+  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(state.svc.name+' — '+SALON.name)
+    +'&dates='+gStamp(d,state.time)+'/'+gStamp(d,end)+'&details='+encodeURIComponent('Мастер: '+m.name+'. Тел. салона: '+SALON.phone)+'&location='+encodeURIComponent(SALON.addr);
+  const summary=SALON.name+'\n'+state.svc.name+'\nМастер: '+m.name+'\n'+when+'\n'+money(state.svc.price)+'\n'+SALON.addr;
+  $('done').innerHTML='<div class="ok"><div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'
+    +'<h2>Остался один шаг</h2><p style="margin:0;color:var(--muted)">'+esc(name)+', отправьте запись нам в WhatsApp, и мы подтвердим время.</p>'
+    +'<dl><dt>Услуга</dt><dd>'+esc(state.svc.name)+'</dd><dt>Мастер</dt><dd>'+esc(m.name)+'</dd><dt>Дата</dt><dd>'+d.getDate()+' '+MONTHS[d.getMonth()]+', '+WD_FULL[d.getDay()]+'</dd><dt>Время</dt><dd>'+hhmm(state.time)+' – '+hhmm(end)+'</dd><dt>Стоимость</dt><dd>'+money(state.svc.price)+'</dd><dt>Адрес</dt><dd>'+esc(SALON.addr)+'</dd></dl>'
+    +'<div class="acts"><a class="cta" href="https://wa.me/'+SALON.wa+'?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">Отправить запись в WhatsApp</a>'
+    +'<a class="ghost" href="'+esc(gcal)+'" target="_blank" rel="noopener">Добавить в Google Календарь</a>'
+    +'<button type="button" class="ghost" id="copy-booking">Скопировать детали записи</button><p class="copied" id="copy-booking-msg" aria-live="polite"></p></div>'
+    +'<p class="demo">Запись считается принятой, когда салон ответит в WhatsApp. Если сообщение не открылось, напишите или позвоните: '+esc(SALON.phone)+'.</p>'
+    +'<button type="button" class="ghost" id="again">Новая запись</button></div>';
+  $('app').hidden=true;$('done').hidden=false;
+  window.scrollTo({top:$('hero').offsetHeight,behavior:'smooth'});
+  $('copy-booking').addEventListener('click',()=>copyText(summary,$('copy-booking-msg')));
+  $('again').addEventListener('click',()=>{resetAll();window.scrollTo({top:$('hero').offsetHeight,behavior:'smooth'})});
+});
+
+function bookFor(sid,masterName){
+  if(!$('done').hidden)resetAll();
+  const svc=svcById(sid);if(!svc)return;
+  const m=masterName&&masterByName(masterName);
+  state.pref=null;state.svc=svc;afterService();
+  if(m&&canDo(m,svc)){state.master=m.id;afterMaster()}
+}
+function bookMaster(id){
+  if(!$('done').hidden)resetAll();
+  Object.assign(state,{svc:null,master:null,date:null,time:null,pref:id});
+  [2,3,4,5].forEach(n=>show(n,false));[1,2,3,4].forEach(n=>setStep(n,false,''));
+  renderServices();
+}
+
+/* ---------- Работы ---------- */
+const WCATS=[['all','Все работы'],['hair','Волосы'],['nails','Ногти'],['brows','Брови и ресницы']];
+const ICONS={
+  hair:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2L20 20M8.2 15.8L20 4"/></svg>',
+  nails:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V10a4 4 0 0 1 8 0v11z"/><path d="M10.5 9.5v4"/></svg>',
+  brows:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+};
+let cur='all', wlist=WORKS.slice(), idx=0, lastFocus=null;
+function renderFilters(){
+  let html=WCATS.map(c=>'<button type="button" class="chip" data-cat="'+c[0]+'" aria-pressed="'+(cur===c[0])+'">'+c[1]+'</button>').join('');
+  if(cur.indexOf('m:')===0)html='<button type="button" class="chip" data-cat="all" aria-pressed="true" aria-label="Сбросить фильтр по мастеру">'+esc(cur.slice(2))+' ✕</button>'+html.replace('aria-pressed="false">Все','aria-pressed="false">Все');
+  $('filters').innerHTML=html;
+}
+function renderGrid(){
+  wlist=WORKS.filter(w=>cur==='all'||w.c===cur||('m:'+w.m)===cur);
+  $('grid').innerHTML=wlist.map((w,i)=>'<button type="button" class="tile '+w.c+'" data-i="'+i+'" style="aspect-ratio:'+w.r+'" aria-label="'+esc(w.t)+', мастер '+esc(w.m)+'"><span class="ico">'+ICONS[w.c]+'</span><span class="capt">'+esc(w.t)+'</span></button>').join('');
+}
+function paint(dir){
+  const w=wlist[idx], s=svcById(w.sid), big=$('lb-big');
+  big.className='big '+w.c+(dir>0?' slide-l':dir<0?' slide-r':'');big.style.aspectRatio=w.r;
+  big.innerHTML=ICONS[w.c]+'<span class="tag">Здесь будет фото</span>';
+  $('lb-title').textContent=w.t;
+  $('lb-meta').textContent=s.name+' · мастер '+w.m+' · '+money(s.price);
+  $('lb-count').textContent=(idx+1)+' из '+wlist.length;
+}
+function openLb(i){idx=i;lastFocus=document.activeElement;paint(0);$('lb').hidden=false;document.body.style.overflow='hidden';$('lb-close').focus()}
+function closeLb(restore){$('lb').hidden=true;document.body.style.overflow='';if(restore!==false&&lastFocus&&lastFocus.focus)lastFocus.focus()}
+function stepLb(d){idx=(idx+d+wlist.length)%wlist.length;paint(d)}
+window.worksFor=function(name){cur='m:'+name;renderFilters();renderGrid();showTab('works')};
+
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.cat;renderFilters();renderGrid()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openLb(Number(b.dataset.i))});
+$('lb-close').addEventListener('click',()=>closeLb());
+$('lb-prev').addEventListener('click',()=>stepLb(-1));
+$('lb-next').addEventListener('click',()=>stepLb(1));
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLb()});
+$('lb-book').addEventListener('click',()=>{const w=wlist[idx];closeLb(false);showTab('booking');setTimeout(()=>bookFor(w.sid,w.m),30)});
+/* Свайп в просмотре */
+let tx=null,ty=null;
+$('lb-big').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('lb-big').addEventListener('touchend',e=>{
+  if(tx===null)return;const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))stepLb(dx<0?1:-1);
+});
+document.addEventListener('keydown',e=>{
+  if($('lb').hidden)return;
+  if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')stepLb(-1);else if(e.key==='ArrowRight')stepLb(1);
+  else if(e.key==='Tab'){const f=$('lb').querySelectorAll('button'),first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+
+/* ---------- Мастера и отзывы ---------- */
+function renderMasterCards(){
+  $('mlist').innerHTML=MASTERS.map(m=>{
+    const n=WORKS.filter(w=>w.m===m.name).length;
+    return '<article class="card"><div class="mc-top">'+avatar(m)+'<div><h2>'+esc(m.name)+'</h2><p>'+esc(m.role)+'</p></div></div>'
+      +'<ul class="mc-svc">'+m.svc.map(id=>{const s=svcById(id);return '<li><span>'+esc(s.name)+'</span><span class="price">'+money(s.price)+'</span></li>'}).join('')+'</ul>'
+      +'<p class="mc-meta">Выходной: '+WD_FULL[m.off]+' · работ в галерее: '+n+'</p>'
+      +'<div class="mc-acts"><button type="button" class="cta" data-bookm="'+m.id+'">Записаться</button><button type="button" class="ghost" data-worksm="'+esc(m.name)+'">Работы</button></div></article>';
+  }).join('');
+}
+$('mlist').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.bookm){showTab('booking');bookMaster(b.dataset.bookm)}
+  else if(b.dataset.worksm)worksFor(b.dataset.worksm);
+});
+let reviews=store.get('reviews',[]), rate=5;
+function renderReviews(){
+  $('rv').innerHTML=reviews.length?reviews.map(r=>'<div class="rv-item"><header><span><b>'+esc(r.name)+'</b> · мастер '+esc(r.master)+'</span><span class="stars" aria-label="Оценка '+Number(r.rate)+' из 5">'+'★'.repeat(Number(r.rate))+'☆'.repeat(5-Number(r.rate))+'</span></header><p>'+esc(r.text)+'</p><p class="hint" style="margin-top:6px">Ваш отзыв · виден только вам</p></div>').join('')
+    :'<div class="empty">Здесь появятся настоящие отзывы клиентов. Были у нас? Расскажите, как всё прошло.</div>';
+}
+function renderRate(){$('rv-rate').innerHTML=[1,2,3,4,5].map(i=>'<button type="button" data-r="'+i+'" aria-label="'+i+' из 5" aria-pressed="'+(i<=rate)+'">★</button>').join('')}
+$('rv-master').innerHTML=MASTERS.map(m=>'<option>'+esc(m.name)+'</option>').join('');
+$('rv-rate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rate=Number(b.dataset.r);renderRate()});
+$('rv-open').addEventListener('click',()=>{$('rv-form').hidden=false;$('rv-open').hidden=true;const me=store.get('me',null);if(me&&!$('rv-name').value)$('rv-name').value=me.name||'';$('rv-name').focus()});
+$('rv-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('rv-name').value.trim(), text=$('rv-text').value.trim();
+  $('rv-e1').textContent=name?'':'Укажите имя.';$('rv-e2').textContent=text.length>=5?'':'Напишите пару слов.';
+  if(!name||text.length<5)return;
+  reviews.unshift({name,master:$('rv-master').value,rate,text});store.set('reviews',reviews);
+  $('rv-text').value='';$('rv-form').hidden=true;$('rv-open').hidden=false;$('rv-open').textContent='Спасибо! Оставить ещё один отзыв';
+  renderReviews();
+});
+
+/* ---------- Цены ---------- */
+$('plist').innerHTML=Object.keys(CATS).map(c=>'<p class="cat">'+CATS[c]+'</p><div class="plist">'+SERVICES.filter(s=>s.cat===c).map(s=>{
+  const who=MASTERS.filter(m=>canDo(m,s)).map(m=>m.name).join(', ');
+  return '<button type="button" class="prow" data-psvc="'+s.id+'"><span class="t"><b>'+esc(s.name)+'</b><small>'+dur(s.min)+' · '+esc(who)+'</small></span><span class="price">'+money(s.price)+'</span><span class="go" aria-hidden="true">›</span></button>'}).join('')+'</div>').join('');
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showTab('booking');bookFor(b.dataset.psvc,null)});
+$('copy-addr').addEventListener('click',()=>copyText(SALON.name+', '+SALON.addr,$('copy-addr-msg')));
+
+/* ---------- Вкладки ---------- */
+const NAMES=['booking','works','masters','prices'];
+function apply(name){
+  if(NAMES.indexOf(name)<0)name='booking';
+  NAMES.forEach(n=>{$('view-'+n).hidden=(n!==name)});
+  $('dock').hidden=(name==='booking');
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===name)));
+  return name;
+}
+function showTab(name){
+  name=apply(name);
+  try{if(location.hash!=='#'+name)history.replaceState(null,'','#'+name)}catch(e){}
+  const top=$('hero').offsetHeight;if(window.scrollY>top)window.scrollTo({top});
+}
+window.showTab=showTab;
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showTab(b.dataset.tab)});
+$('dock-book').addEventListener('click',()=>showTab('booking'));
+window.addEventListener('hashchange',()=>apply(location.hash.replace('#','')));
+
+renderServices();renderFilters();renderGrid();renderMasterCards();renderReviews();renderRate();
+apply(location.hash.replace('#',''));
+}
+</script>
+</body>
+</html>
